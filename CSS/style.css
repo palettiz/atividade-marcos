@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --cor-primaria: #6a5af9;
+    --cor-primaria-hover: #5a4af9;
+    --cor-fundo: #f4f7f9;
+    --cor-container: #ffffff;
+    --cor-texto: #333333;
+    --cor-texto-claro: #777777;
+    --cor-erro: #e53935;
+    --cor-sombra: rgba(0, 0, 0, 0.08);
+    --fonte-principal: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.container {
+    background-color: var(--cor-container);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px var(--cor-sombra);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#login-form h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+#login-form p {
+    color: var(--cor-texto-claro);
+    margin-bottom: 2rem;
+}
+
+#login-form input {
+    width: 100%;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: var(--fonte-principal);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#login-form input:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(106, 90, 249, 0.2);
+}
+
+#login-form button {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(45deg, var(--cor-primaria), var(--cor-primaria-hover));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#login-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(106, 90, 249, 0.3);
+}
+
+.error {
+    color: var(--cor-erro);
+    margin-top: 1rem;
+    height: 1em;
+    font-weight: 500;
+}
+
+.dashboard {
+    max-width: 800px;
+}
+
+.dashboard header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.dashboard header h2 {
+    font-weight: 600;
+}
+
+#logout-button {
+    background-color: #f7f7f7;
+    color: var(--cor-texto);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#logout-button:hover {
+    background-color: var(--cor-erro);
+    color: white;
+    border-color: var(--cor-erro);
+}
+
+.button-group {
+    margin: 1.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.status-button {
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--cor-primaria);
+    background-color: var(--cor-container);
+    color: var(--cor-primaria);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.status-button:hover {
+    background-color: var(--cor-primaria);
+    color: white;
+    transform: translateY(-2px);
+}
+
+#Resultado {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    text-align: left;
+    min-height: 100px;
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.6;
+    word-break: break-all;
+    border: 1px solid #e0e0e0;
+}

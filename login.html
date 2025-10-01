@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Projeto Firebase</title>
+    <link rel="stylesheet" href="/CSS/style.css">
+</head>
+<body>
+    <div class="container">
+        <form id="login-form">
+            <h1>Faça o login</h1>
+            <input type="email" id="email" placeholder="E-mail (admin@test.com)" required>
+            <input type="password" id="password" placeholder="Senha (123456)" required>
+            <button type="submit">Entrar</button>
+            <p id="error-message" class="error"></p>
+        </form>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.7/firebase-auth-compat.js"></script>
+
+<script src="script.js"></script> ```
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyCcsE7SX55-GnMElJujEMsqZHfQiSwtfyQ",
+            authDomain: "atividade-marcos-87585.firebaseapp.com",
+            projectId: "atividade-marcos-87585",
+            storageBucket: "atividade-marcos-87585.firebasestorage.app",
+            messagingSenderId: "59921374359",
+            appId: "1:59921374359:web:564cd409649a8ca38b5dd2",
+            measurementId: "G-D5LBFX8WTL"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        const loginForm = document.getElementById('login-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const errorMessage = document.getElementById('error-message');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            errorMessage.textContent = '';
+
+            const email = emailInput.value;
+            const password = passwordInput.value;
+
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    window.location.href = 'paginaDois.html';
+                })
+                .catch((error) => {
+                    if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                        errorMessage.textContent = 'E-mail ou senha inválidos.';
+                    } else {
+                        errorMessage.textContent = 'Ocorreu um erro. Tente novamente.';
+                    }
+                });
+        });
+    </script>
+</body>
+</html>
